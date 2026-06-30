@@ -1,9 +1,10 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const modelName = process.env.GEMINI_MODEL || "gemini-1.5-flash";
+// const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-flash-latest";
 
-const getModel = () => genAI.getGenerativeModel({ model: modelName });
+const getModel = () => genAI.getGenerativeModel({ model: MODEL_NAME });
 
 // Strips markdown code fences if Gemini wraps JSON in ```json ... ```
 const cleanJson = (text) =>
